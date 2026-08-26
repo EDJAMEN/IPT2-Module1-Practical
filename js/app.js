@@ -1,18 +1,19 @@
-function addStudent() {
-    const studentId = document.getElementById("studentId").value;
-    const studentName = document.getElementById("studentName").value;
+document.getElementById("addStudentButton").addEventListener("click", addStudent);
 
-    if (studentId === "" || studentName === "") {
-        alert("Please enter Student ID and Student Name.");
+function addStudent() {
+    const fields = ["idNumber", "firstName", "middleName", "lastName"];
+    const values = fields.map((fieldId) => document.getElementById(fieldId).value.trim());
+
+    if (values.some((value) => value === "")) {
+        alert("Please complete all student fields.");
         return;
     }
 
-    const table = document.getElementById("studentTable");
-    const row = table.insertRow();
+    const row = document.getElementById("table-content").insertRow();
 
-    row.insertCell(0).textContent = studentId;
-    row.insertCell(1).textContent = studentName;
+    values.forEach((value) => {
+        row.insertCell().textContent = value;
+    });
 
-    document.getElementById("studentId").value = "";
-    document.getElementById("studentName").value = "";
+    document.getElementById("studentForm").reset();
 }
